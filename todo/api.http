@@ -1,0 +1,14 @@
+### Todo API — HTTP request file
+
+# Base URL
+@baseUrl = http://localhost:8000
+
+### GET API version
+GET {{baseUrl}}/api/version
+Accept: application/json
+
+### GET Health check
+GET {{baseUrl}}/up
+
+### GET Not found (fallback)
+GET {{baseUrl}}/nonexistent
