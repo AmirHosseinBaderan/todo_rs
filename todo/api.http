@@ -33,6 +33,33 @@ Content-Type: application/json
     "name": "Amir Updated"
 }
 
+### GET /todos — list todos for the current user (requires the login session cookie)
+GET {{baseUrl}}/todos
+
+### POST /todos — create a new todo (requires the login session cookie)
+POST {{baseUrl}}/todos
+Content-Type: application/json
+
+{
+    "title": "Buy groceries",
+    "description": "Milk, eggs, bread",
+    "done": false
+}
+
+### PUT /todos/1 — update an existing todo (requires the login session cookie)
+PUT {{baseUrl}}/todos/1
+Content-Type: application/json
+
+{
+    "id": 1,
+    "title": "Buy groceries",
+    "description": "Milk, eggs, bread, cheese",
+    "done": true
+}
+
+### DELETE /todos/1 — delete a todo (requires the login session cookie)
+DELETE {{baseUrl}}/todos/1
+
 ### GET /api/version — reports the Laravel version
 GET {{baseUrl}}/api/version
 Accept: application/json
