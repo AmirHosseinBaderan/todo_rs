@@ -1,14 +1,41 @@
 ### Todo API — HTTP request file
 
-# Base URL
 @baseUrl = http://localhost:8000
 
-### GET API version
+### POST /register — create a new account and log in
+POST {{baseUrl}}/register
+Content-Type: application/json
+
+{
+    "name": "Amir",
+    "email": "amir@example.com",
+    "password": "password",
+    "password_confirmation": "password"
+}
+
+### POST /login — log in (sets the session cookie)
+POST {{baseUrl}}/login
+Content-Type: application/json
+
+{
+    "email": "amir@example.com",
+    "password": "password"
+}
+
+### GET /profile — current user's profile (requires the login session cookie)
+GET {{baseUrl}}/profile
+
+### PUT /profile — update the current user's profile (requires the login session cookie)
+PUT {{baseUrl}}/profile
+Content-Type: application/json
+
+{
+    "name": "Amir Updated"
+}
+
+### GET /api/version — reports the Laravel version
 GET {{baseUrl}}/api/version
 Accept: application/json
 
-### GET Health check
+### GET /up — health check
 GET {{baseUrl}}/up
-
-### GET Not found (fallback)
-GET {{baseUrl}}/nonexistent
